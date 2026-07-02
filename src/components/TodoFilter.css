@@ -1,0 +1,207 @@
+.todo-filter-container {
+  margin-bottom: 25px;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: #667eea;
+  pointer-events: none;
+  animation: search-pulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+}
+
+@keyframes search-pulse {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 20px 14px 50px;
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  border-radius: 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.15);
+}
+
+.search-input:focus ~ .search-icon {
+  animation: search-bounce 0.6s ease-in-out;
+}
+
+@keyframes search-bounce {
+  0%, 100% { transform: translateY(-50%) scale(1) rotate(0deg); }
+  25% { transform: translateY(-55%) scale(1.2) rotate(-10deg); }
+  50% { transform: translateY(-50%) scale(1) rotate(0deg); }
+  75% { transform: translateY(-55%) scale(1.2) rotate(10deg); }
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 10px 20px;
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  background: white;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  color: #667eea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-icon {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.filter-btn:hover .filter-icon {
+  transform: scale(1.2) rotate(10deg);
+  animation: wiggle 0.5s ease-in-out;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: scale(1.2) rotate(0deg); }
+  25% { transform: scale(1.2) rotate(-10deg); }
+  75% { transform: scale(1.2) rotate(10deg); }
+}
+
+.filter-btn:hover {
+  background: rgba(102, 126, 234, 0.1);
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4), 0 0 20px rgba(102, 126, 234, 0.2);
+  animation: filter-pulse 2s ease-in-out infinite;
+}
+
+@keyframes filter-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4), 0 0 20px rgba(102, 126, 234, 0.2);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6), 0 0 30px rgba(102, 126, 234, 0.4);
+  }
+}
+
+.filter-btn.active .filter-icon {
+  animation: spin-slow 3s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.priority-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.priority-filter {
+  flex: 1;
+  padding: 10px 15px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.priority-filter.high {
+  border-color: rgba(255, 107, 107, 0.3);
+  color: #ff6b6b;
+}
+
+.priority-filter.medium {
+  border-color: rgba(253, 203, 110, 0.3);
+  color: #f39c12;
+}
+
+.priority-filter.low {
+  border-color: rgba(72, 219, 251, 0.3);
+  color: #00d2d3;
+}
+
+.priority-filter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.priority-filter.high:hover {
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.priority-filter.medium:hover {
+  background: rgba(253, 203, 110, 0.1);
+}
+
+.priority-filter.low:hover {
+  background: rgba(72, 219, 251, 0.1);
+}
+
+.priority-filter.active {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.priority-filter.high.active {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  border-color: transparent;
+}
+
+.priority-filter.medium.active {
+  background: linear-gradient(135deg, #fdcb6e 0%, #f39c12 100%);
+  color: white;
+  border-color: transparent;
+}
+
+.priority-filter.low.active {
+  background: linear-gradient(135deg, #48dbfb 0%, #00d2d3 100%);
+  color: white;
+  border-color: transparent;
+}
